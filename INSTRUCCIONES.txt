@@ -1,0 +1,1 @@
+Sube index.html, bsale-logo.png y pauta-creativa-logo.png a la raiz de tu repositorio BSALE-REPORT. Los tres archivos deben estar juntos. En GitHub Pages los logotipos se cargan automaticamente.
