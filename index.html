@@ -14,15 +14,47 @@
 .brand-logos .logo-bsale{width:150px;height:60px;border-radius:6px}
 .brand-logos .logo-pauta{width:235px;height:auto;max-height:58px}
 @media(max-width:600px){.brand-logos{gap:16px}.brand-logos .logo-bsale{width:112px;height:45px}.brand-logos .logo-pauta{width:160px;max-height:42px}}
-</style></head><body><main><header><div aria-label="Bsale y Pauta Creativa" class="brand-logos"><img alt="Bsale" class="logo-bsale" src="bsale-logo.png"/><img alt="Pauta Creativa" class="logo-pauta" src="pauta-creativa-logo.png"/></div><span class="pill">TikTok Ads · Visualizador dinámico</span></header><h1>Performance Dashboard</h1><p class="sub">Resultados por periodo, categoría y objetivo · México</p><div class="panel"><div class="controlgrid"><div><label>BASE DE DATOS · EXCEL</label><input accept=".xlsx,.xls,.csv" id="file" type="file"/></div><div><label>DESDE</label><input disabled="" id="from" type="date"/></div><div><label>HASTA</label><input disabled="" id="to" type="date"/></div><div><label>CATEGORÍA</label><select disabled="" id="category"><option value="">Todas</option></select></div><div><label>MONEDA</label><select id="currency"><option value="MXN">MXN</option><option value="CLP">CLP</option><option value="USD">USD</option></select></div></div><div class="controlgrid" style="margin-top:14px;grid-template-columns:2.3fr 1fr 1fr 1fr 1fr"><div class="note" id="status">Carga un Excel para visualizar los resultados. El archivo se procesa en este navegador.</div><div><label>OBJETIVO</label><select disabled="" id="objective"><option value="">Todos</option></select></div><div><label>CAMPAÑA / ANUNCIO</label><select disabled="" id="campaign"><option value="">Todos</option></select></div><div><label>TIPOS DE CAMBIO FIJOS</label><div class="pill">1 USD = 20 MXN</div></div><div><label>CLP → MXN</label><div class="pill">1 CLP = 0.022 MXN</div></div></div><div class="note" id="messages"></div></div><section><div class="row"><h2>Overview ejecutivo</h2><span class="tag" id="period">Sin datos</span></div><div class="kpis" id="kpis"></div></section><section><div class="two"><div class="panel"><h2>Evolución de inversión vs. leads</h2><div class="chartbox"><canvas id="trend"></canvas></div><p class="note">Eje izquierdo: inversión acumulada · Eje derecho: leads acumulados. Al pasar el cursor: CPL del corte. Las escalas son independientes.</p></div><div class="panel"><div class="row"><h2>Distribución de inversión</h2><span class="pill" id="investmentCurrency">MXN</span></div><div class="investment-layout"><div class="chartbox"><canvas id="distribution"></canvas></div><div class="investment-legend" id="investmentLegend"></div></div><div class="investment-total" id="investmentTotal"></div></div></div></section><section><h2>Resultados por objetivo</h2><div class="panel"><div class="tablewrap" id="objectiveTable"></div></div></section><section><h2>Análisis por categoría</h2><div class="panel"><div class="tablewrap" id="categoryTable"></div><h3 style="margin-top:28px">Seguidores por categoría</h3><div class="tablewrap" id="followersCat"></div><h3 style="margin-top:24px">Seguidores nuevos · Total acumulado</h3><div class="follower-total" id="followerSummary"></div></div></section><section><h2>Visualizaciones de video</h2><div class="panel"><p class="muted">Reproducciones totales (AB) y visualizaciones de 6 segundos (AA). Acumulados al corte seleccionado.</p><h3>Visualizaciones por categoría</h3><div class="tablewrap" id="viewsCategory"></div></div></section><section><h2>Retención de video</h2><div class="panel"><p class="muted">Reproducciones que alcanzaron el 25 %, 50 % y 75 % del video (AO, AM y AN). Los porcentajes se calculan respecto a las visualizaciones totales de video (AB); no se suman porcentajes entre anuncios.</p><h3>Retención por categoría</h3><div class="tablewrap" id="retentionCategory"></div><h3 style="margin-top:28px">Retención que genera resultados</h3><p class="muted">Top de anuncios con al menos una conversión reportada, ordenados por tasa de retención al 75 %. Se muestran hasta 5 anuncios; los indicadores corresponden al último corte acumulado.</p><div class="retention-top"><div><h3>Top 5 · Retención al 75 % con resultados</h3><div class="retention-ranking" id="retentionRanking"></div></div><div><h3>Retención vs. leads</h3><div class="chartbox"><canvas id="retentionScatter"></canvas></div><p class="chart-note" id="scatterNote"></p></div></div><h3 style="margin-top:24px">Lectura estratégica</h3><div class="insight" id="retentionInsight"></div></div></section><section><h2>Comparativo de periodos</h2><div class="panel"><div class="row"><p class="muted" style="margin:0">Comparación de acumulados: primer corte seleccionado vs. último corte seleccionado. El incremento es la diferencia, no la suma.</p><span class="pill" id="comparisonLabel">—</span></div><div class="tablewrap" id="comparison" style="margin-top:16px"></div></div></section><section><h2>Referencia de planificación</h2><div class="panel"><div class="mini planning-grid"><div><small>Presupuesto mensual</small><strong>$70,000 MXN</strong></div><div><small>Inversión acumulada</small><strong id="planningSpend">—</strong><small id="planningSpendNote">Al corte seleccionado</small></div><div><small>Meta mensual de leads</small><strong>20</strong></div><div><small>Leads generados</small><strong id="planningLeads">—</strong><small id="planningLeadsNote">Al corte seleccionado</small></div></div><p class="note">Tipo de cambio fijo · No editable: 1 USD = 20 MXN · 1 CLP = 0.022 MXN.</p><p class="note">Las metas mensuales son referencias. No se prorratean automáticamente cuando el filtro contiene solo algunos días.</p></div></section><div class="footline">Fuente: Excel cargado por el usuario. Los resultados no se almacenan ni publican automáticamente. El alcance entre anuncios o fechas puede incluir personas repetidas; se muestra como alcance reportado sumado, no alcance único deduplicado. Las conversiones se toman de la columna O y requieren validación de su equivalencia con leads completados.</div></main><script>
+
+.phase-picker{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.phase-picker button{background:var(--panel2);color:var(--txt);border:1px solid var(--stroke)}
+.phase-picker button[aria-pressed=true]{background:var(--orange);color:var(--bg);border-color:var(--orange)}
+.phase-picker button:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+.phase-description{margin-bottom:0}
+.kpis + h3{margin-top:22px}
+.kpis.efficiency{margin-bottom:22px}
+.filter-details{margin-top:14px}
+.overview-heading h2{margin-bottom:0}
+.overview-heading{margin-bottom:18px}
+</style></head><body><main><header><div aria-label="Bsale y Pauta Creativa" class="brand-logos"><img alt="Bsale" class="logo-bsale" src="bsale-logo.png"/><img alt="Pauta Creativa" class="logo-pauta" src="pauta-creativa-logo.png"/></div><span class="pill">TikTok Ads · Visualizador dinámico</span></header><h1>Performance Dashboard</h1><p class="sub">Resultados por periodo, categoría y objetivo · México</p><div class="panel"><div class="controlgrid"><div><label>BASE DE DATOS · EXCEL</label><input accept=".xlsx,.xls,.csv" id="file" type="file"/></div><div><label>DESDE</label><input disabled="" id="from" type="date"/></div><div><label>HASTA</label><input disabled="" id="to" type="date"/></div><div><label>CATEGORÍA</label><select disabled="" id="category"><option value="">Todas</option></select></div><div><label>MONEDA</label><select id="currency"><option value="MXN">MXN</option><option value="CLP">CLP</option><option value="USD">USD</option></select></div></div><div class="controlgrid filter-details"><div class="note" id="status">Carga un Excel para visualizar los resultados. El archivo se procesa en este navegador.</div><div><label>OBJETIVO</label><select disabled="" id="objective"><option value="">Todos</option></select></div><div><label>CAMPAÑA / ANUNCIO</label><select disabled="" id="campaign"><option value="">Todos</option></select></div><div><label>TIPOS DE CAMBIO FIJOS</label><div class="pill">1 USD = 20 MXN</div></div><div><label>CLP → MXN</label><div class="pill">1 CLP = 0.022 MXN</div></div></div><div class="note" id="messages"></div></div>
+<section aria-labelledby="phaseTitle">
+ <div class="panel">
+  <h2 id="phaseTitle">Fase de campaña</h2>
+  <div class="phase-picker" role="group" aria-labelledby="phaseTitle">
+   <button type="button" data-phase="" aria-pressed="true">Vista general</button>
+   <button type="button" data-phase="1" aria-pressed="false">Fase 1</button>
+   <button type="button" data-phase="2" aria-pressed="false">Fase 2</button>
+  </div>
+  <p class="note phase-description" id="phaseDescription">La Fase 1 terminó el 18 de noviembre de 2026.</p>
+ </div>
+</section>
+<section>
+ <div class="row overview-heading"><h2>Resumen ejecutivo</h2><span class="tag" id="period" aria-live="polite">Sin datos</span></div>
+ <div class="kpis" id="kpis"></div>
+ <h3>Métricas de eficiencia</h3>
+ <div class="kpis efficiency" id="efficiency"></div>
+ <h3>Alcance y actividad</h3>
+ <div class="kpis" id="activity"></div>
+</section><section><div class="two"><div class="panel"><h2>Evolución de inversión vs. leads</h2><div class="chartbox"><canvas id="trend"></canvas></div><p class="note">Eje izquierdo: inversión acumulada · Eje derecho: leads acumulados. Al pasar el cursor: CPL del corte. Las escalas son independientes.</p></div><div class="panel"><div class="row"><h2>Distribución de inversión</h2><span class="pill" id="investmentCurrency">MXN</span></div><div class="investment-layout"><div class="chartbox"><canvas id="distribution"></canvas></div><div class="investment-legend" id="investmentLegend"></div></div><div class="investment-total" id="investmentTotal"></div></div></div></section><section><h2>Resultados por objetivo</h2><div class="panel"><div class="tablewrap" id="objectiveTable"></div></div></section><section><h2>Análisis por categoría</h2><div class="panel"><div class="tablewrap" id="categoryTable"></div><h3 style="margin-top:28px">Seguidores por categoría</h3><div class="tablewrap" id="followersCat"></div><h3 style="margin-top:24px">Seguidores nuevos · Total acumulado</h3><div class="follower-total" id="followerSummary"></div></div></section><section><h2>Visualizaciones de video</h2><div class="panel"><p class="muted">Reproducciones totales (AB) y visualizaciones de 6 segundos (AA). Acumulados al corte seleccionado.</p><h3>Visualizaciones por categoría</h3><div class="tablewrap" id="viewsCategory"></div></div></section><section><h2>Retención de video</h2><div class="panel"><p class="muted">Reproducciones que alcanzaron el 25 %, 50 % y 75 % del video (AO, AM y AN). Los porcentajes se calculan respecto a las visualizaciones totales de video (AB); no se suman porcentajes entre anuncios.</p><h3>Retención por categoría</h3><div class="tablewrap" id="retentionCategory"></div><h3 style="margin-top:28px">Retención que genera resultados</h3><p class="muted">Top de anuncios con al menos una conversión reportada, ordenados por tasa de retención al 75 %. Se muestran hasta 5 anuncios; los indicadores corresponden al último corte acumulado.</p><div class="retention-top"><div><h3>Top 5 · Retención al 75 % con resultados</h3><div class="retention-ranking" id="retentionRanking"></div></div><div><h3>Retención vs. leads</h3><div class="chartbox"><canvas id="retentionScatter"></canvas></div><p class="chart-note" id="scatterNote"></p></div></div><h3 style="margin-top:24px">Lectura estratégica</h3><div class="insight" id="retentionInsight"></div></div></section><section><h2>Comparativo de periodos</h2><div class="panel"><div class="row"><p class="muted" style="margin:0">Comparación de acumulados: primer corte seleccionado vs. último corte seleccionado. El incremento es la diferencia, no la suma.</p><span class="pill" id="comparisonLabel">—</span></div><div class="tablewrap" id="comparison" style="margin-top:16px"></div></div></section><section><h2>Referencia de planificación</h2><div class="panel"><div class="mini planning-grid"><div><small>Presupuesto mensual</small><strong>$70,000 MXN</strong></div><div><small>Inversión acumulada</small><strong id="planningSpend">—</strong><small id="planningSpendNote">Al corte seleccionado</small></div><div><small>Meta mensual de leads</small><strong>20</strong></div><div><small>Leads generados</small><strong id="planningLeads">—</strong><small id="planningLeadsNote">Al corte seleccionado</small></div></div><p class="note">Tipo de cambio fijo · No editable: 1 USD = 20 MXN · 1 CLP = 0.022 MXN.</p><p class="note">Las metas mensuales son referencias. No se prorratean automáticamente cuando el filtro contiene solo algunos días.</p></div></section><div class="footline">Fuente: Excel cargado por el usuario. Los resultados no se almacenan ni publican automáticamente. El alcance entre anuncios o fechas puede incluir personas repetidas; se muestra como alcance reportado sumado, no alcance único deduplicado. Las conversiones se toman de la columna O y requieren validación de su equivalencia con leads completados.</div></main><script>
 'use strict';
 const $=id=>document.getElementById(id);
-let records=[],charts={};
+let records=[],charts={},activePhase='';
 const categories=['Moda y calzado','Belleza y cosmética','Tienda de consumo','Tienda especializada'];
 const keys=['spend','impressions','clicks','conversions','reach','views6','videoViews','interactions','followers','v25','v50','v75','v100'];
 const COL={date:0,objective:1,name:2,adId:7,spend:8,impressions:11,clicks:12,conversions:14,reach:24,views6:26,videoViews:27,followers:30,v100:37,v50:38,v75:39,v25:40};
 const num=v=>{if(typeof v==='number')return Number.isFinite(v)?v:0;let s=String(v??'').trim().replace(/\s/g,'');if(!s||s==='-')return 0;if(s.includes(',')&&!s.includes('.'))s=s.replace(',','.');else s=s.replace(/,/g,'');return Number(s)||0};
 const norm=s=>String(s??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[_-]+/g,' ').replace(/\s+/g,' ').trim();
+const phaseOf=value=>norm(value).match(/\bfase\s*([12])\b/)?.[1]||'';
+const phaseRows=()=>activePhase?records.filter(r=>r.phase===activePhase):records;
 const categoryOf=s=>{const n=norm(s);if(n.includes('moda y calzado'))return 'Moda y calzado';if(n.includes('belleza y cosmetica'))return 'Belleza y cosmética';if(n.includes('tienda de consumo')||n.includes('tienda consumo'))return 'Tienda de consumo';if(n.includes('tienda especializada')||n.includes('tienda especiali'))return 'Tienda especializada';return 'Sin categoría identificada'};
 const dateOf=v=>{if(v instanceof Date&&!isNaN(v))return `${v.getFullYear()}-${String(v.getMonth()+1).padStart(2,'0')}-${String(v.getDate()).padStart(2,'0')}`;if(typeof v==='number'){const d=XLSX.SSF.parse_date_code(v);return d?`${d.y}-${String(d.m).padStart(2,'0')}-${String(d.d).padStart(2,'0')}`:''}const m=String(v??'').match(/^(\d{4})-(\d\d)-(\d\d)/);if(m)return m[0];const m2=String(v??'').match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})/);return m2?`${m2[3]}-${m2[2].padStart(2,'0')}-${m2[1].padStart(2,'0')}`:''};
 const convert=v=>$('currency').value==='CLP'?v:$('currency').value==='USD'?v*.022/20:v*.022;
@@ -32,7 +64,7 @@ const pct=v=>Number.isFinite(v)?`${(v*100).toFixed(2)}%`:'—';
 const safeDiv=(a,b)=>b?a/b:NaN;
 const total=rows=>Object.fromEntries(keys.map(k=>[k,rows.reduce((s,x)=>s+(x[k]||0),0)]));
 const escapeHTML=s=>String(s).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
-const scopeRows=()=>records.filter(r=>(!$('category').value||r.category===$('category').value)&&(!$('objective').value||r.objective===$('objective').value)&&(!$('campaign').value||r.name===$('campaign').value));
+const scopeRows=()=>phaseRows().filter(r=>(!$('category').value||r.category===$('category').value)&&(!$('objective').value||r.objective===$('objective').value)&&(!$('campaign').value||r.name===$('campaign').value));
 // Every source row is a cumulative snapshot for one ad, not an incremental daily record.
 // For a cut, keep only the latest snapshot per stable ad ID (or campaign+ad name fallback).
 function snapshot(rows,cut){const map=new Map();for(const r of rows){if(r.date>cut)continue;const old=map.get(r.key);if(!old||r.date>old.date)map.set(r.key,r)}return [...map.values()]}
@@ -75,8 +107,34 @@ function render(){
  $('planningLeads').textContent=rows.length?fmt(t.conversions):'—';
  $('planningSpendNote').textContent=rows.length?'Acumulado al '+end+' · '+$('currency').value:'Carga un Excel para ver el resultado';
  $('planningLeadsNote').textContent=rows.length?'Conversiones reportadas (col. O) · '+end:'Carga un Excel para ver el resultado';
- $('period').textContent=rows.length?`Acumulado al ${end} · ${rows.length} anuncios`:'Sin registros en el filtro';
- $('kpis').innerHTML=[card('INVERSIÓN ACUMULADA',money(t.spend),'Gasto CLP · conversión fija','accent'),card('IMPRESIONES',fmt(t.impressions),'Acumulado último corte'),card('CLICS AL DESTINO',fmt(t.clicks),`CTR ${pct(safeDiv(t.clicks,t.impressions))}`,'accent2'),card('VISUALIZACIONES 6 S',fmt(t.views6),'Columna AA · acumulado'),card('CONVERSIONES',fmt(t.conversions),`Costo por conversión ${t.conversions?money(t.spend/t.conversions):'—'}`,'accent3'),card('INTERACCIONES',fmt(t.interactions),'AC–AJ, excluyendo AE'),card('SEGUIDORES NUEVOS',fmt(t.followers),'AE · acumulado','accent2'),card('ALCANCE REPORTADO',fmt(t.reach),'Suma por anuncio; no es alcance único')].join('');
+ const hasRows=rows.length>0;
+ const count=key=>hasRows?fmt(t[key]):'—';
+ const ratio=(denominator,multiplier=1)=>t[denominator]>0?money(t.spend*multiplier/t[denominator]):'—';
+ const unidentified=records.filter(r=>!r.phase).length;
+ const phaseLabel=activePhase?'Fase '+activePhase:'Vista general';
+ $('period').textContent=hasRows?`${phaseLabel} · Acumulado al ${end} · ${rows.length} anuncios`:
+  `${phaseLabel} · ${records.length?'Sin registros para esta selección':'Carga un Excel'}`;
+ const phaseNote=activePhase&&!phaseRows().length&&records.length?` El Excel cargado no incluye anuncios identificados como Fase ${activePhase}.`:'';
+ const unidentifiedNote=!activePhase&&unidentified?` La vista general incluye ${unidentified} registros sin fase identificada.`:'';
+ $('phaseDescription').textContent='La Fase 1 terminó el 18 de noviembre de 2026.'+phaseNote+unidentifiedNote;
+ $('kpis').innerHTML=[
+  card('INVERSIÓN ACUMULADA',hasRows?money(t.spend):'—',$('currency').value,'accent'),
+  card('CONVERSIONES',count('conversions'),'Reportadas por TikTok Ads','accent3'),
+  card('IMPRESIONES',count('impressions'),'Acumuladas al corte'),
+  card('CLICS AL DESTINO',count('clicks'),'Acumulados al corte','accent2')
+ ].join('');
+ $('efficiency').innerHTML=[
+  card('COSTO POR CONVERSIÓN',ratio('conversions'),'Inversión por conversión reportada'),
+  card('CPC',ratio('clicks'),'Costo por clic al destino'),
+  card('CPM',ratio('impressions',1000),'Costo por mil impresiones'),
+  card('CTR',pct(safeDiv(t.clicks,t.impressions)),'Clics al destino / impresiones')
+ ].join('');
+ $('activity').innerHTML=[
+  card('ALCANCE REPORTADO',count('reach'),'Suma por anuncio'),
+  card('VISUALIZACIONES DE 6 S',count('views6'),'Acumuladas al corte'),
+  card('INTERACCIONES',count('interactions'),'Clics e interacciones de pago'),
+  card('SEGUIDORES NUEVOS',count('followers'),'Seguidores de pago')
+ ].join('');
  const byDate=dates.map(date=>({date,...total(snapshot(all,date))}));
  drawDualAxisTrend(byDate);
  const cat=group(rows,'category').sort((a,b)=>b.spend-a.spend);
@@ -84,11 +142,11 @@ function render(){
  const colors=cat.map(x=>investmentColors[x.name]||'#6c7d92');
  $('investmentCurrency').textContent=$('currency').value;
  $('investmentLegend').innerHTML=cat.length?cat.map((x,i)=>`<div class="investment-item"><span class="investment-swatch" style="background:${colors[i]}"></span><div><div class="investment-name">${escapeHTML(x.name)}</div><div class="investment-amount">${money(x.spend)}</div><div class="investment-pct">${pct(safeDiv(x.spend,t.spend))} de la inversión</div></div></div>`).join(''):'<span class="muted">Sin inversión en el periodo.</span>';
- $('investmentTotal').textContent='Inversión acumulada total: '+money(t.spend)+' · Tipos de cambio fijos';
+ $('investmentTotal').textContent=hasRows?'Inversión acumulada total: '+money(t.spend)+' · Tipos de cambio fijos':'';
  if(charts.distribution)charts.distribution.destroy();
  if(window.Chart&&cat.length&&t.spend>0){charts.distribution=new Chart($('distribution'),{type:'doughnut',data:{labels:cat.map(x=>x.name),datasets:[{data:cat.map(x=>x.spend),backgroundColor:colors,borderWidth:0,hoverOffset:5}]},options:{responsive:true,maintainAspectRatio:false,cutout:'60%',plugins:{legend:{display:false},tooltip:{callbacks:{label:ctx=>`${ctx.label}: ${money(ctx.raw)} (${pct(ctx.raw/t.spend)})`}}}},plugins:[{id:'bsaleInvestmentPercent',afterDatasetsDraw(chart){const ctx=chart.ctx;chart.getDatasetMeta(0).data.forEach((arc,i)=>{const part=cat[i].spend/t.spend;if(part<.07)return;const angle=(arc.startAngle+arc.endAngle)/2;const radius=(arc.innerRadius+arc.outerRadius)/2;const x=arc.x+Math.cos(angle)*radius,y=arc.y+Math.sin(angle)*radius;ctx.save();ctx.fillStyle='#0b0f17';ctx.font='bold 12px system-ui';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText((part*100).toFixed(1)+'%',x,y);ctx.restore()})}}]})}
  else if(window.Chart){charts.distribution=new Chart($('distribution'),{type:'doughnut',data:{labels:['Sin datos'],datasets:[{data:[1],backgroundColor:['#2a3544'],borderWidth:0}]},options:{responsive:true,maintainAspectRatio:false,cutout:'60%',plugins:{legend:{display:false},tooltip:{enabled:false}}}})}
- $('followerSummary').innerHTML=`<div><small>Nuevos seguidores acumulados</small><strong>${fmt(t.followers)}</strong></div>`;
+ $('followerSummary').innerHTML=`<div><small>Nuevos seguidores acumulados</small><strong>${count('followers')}</strong></div>`;
  $('followersCat').innerHTML=table(['Categoría','Seguidores','Participación'],cat.map(x=>[escapeHTML(x.name),fmt(x.followers),pct(safeDiv(x.followers,t.followers))]));
  $('categoryTable').innerHTML=table(['Categoría','Inversión','Impresiones','Clics','Interacciones','Seguidores','Conversiones','CPC','CPM','Costo/conv.'],cat.map(x=>[escapeHTML(x.name),money(x.spend),fmt(x.impressions),fmt(x.clicks),fmt(x.interactions),fmt(x.followers),fmt(x.conversions),x.clicks?money(x.spend/x.clicks):'—',x.impressions?money(x.spend*1000/x.impressions):'—',x.conversions?money(x.spend/x.conversions):'—']));
  $('objectiveTable').innerHTML=table(['Objetivo','Inversión','Impresiones','Clics','Vistas 6 s','Conversiones','Seguidores','CTR'],group(rows,'objective').sort((a,b)=>b.spend-a.spend).map(x=>[escapeHTML(x.name),money(x.spend),fmt(x.impressions),fmt(x.clicks),fmt(x.views6),fmt(x.conversions),fmt(x.followers),pct(safeDiv(x.clicks,x.impressions))]));
@@ -120,21 +178,45 @@ function render(){
  }
 
 }
-function setupSelect(id,values){const el=$(id);el.innerHTML='<option value="">Todos</option>'+values.map(x=>`<option value="${escapeHTML(x)}">${escapeHTML(x)}</option>`).join('');el.disabled=false}
+function setupSelect(id,values){
+ const el=$(id),previous=el.value;
+ el.innerHTML='<option value="">Todos</option>'+values.map(x=>`<option value="${escapeHTML(x)}">${escapeHTML(x)}</option>`).join('');
+ el.value=values.includes(previous)?previous:'';
+ el.disabled=!values.length;
+}
+function updatePhaseFilters(){
+ const rows=phaseRows();
+ for(const [id,key] of [['category','category'],['objective','objective'],['campaign','name']]){
+  setupSelect(id,[...new Set(rows.map(r=>r[key]))].sort());
+ }
+}
 async function loadFile(file){if(!file)return;if(!window.XLSX){$('messages').textContent='No se pudo cargar el lector de Excel. Comprueba tu conexión a internet.';return}try{
  const buf=await file.arrayBuffer(),book=XLSX.read(buf,{type:'array',cellDates:true});let raw=[];
  for(const sheet of book.SheetNames){const data=XLSX.utils.sheet_to_json(book.Sheets[sheet],{header:1,defval:null});const header=data.findIndex(r=>r&&norm(r[0])==='fecha'&&norm(r[2])==='nombre del anuncio');if(header<0)continue;
- for(const r of data.slice(header+1)){if(!r||!dateOf(r[0])||!r[2])continue;const name=String(r[COL.name]),objective=String(r[COL.objective]||'Sin objetivo'),adId=String(r[COL.adId]||'').trim();raw.push({date:dateOf(r[COL.date]),objective,name,key:adId?`id:${adId}`:`name:${norm(objective)}:${norm(name)}`,category:categoryOf(name),spend:num(r[COL.spend]),impressions:num(r[COL.impressions]),clicks:num(r[COL.clicks]),conversions:num(r[COL.conversions]),reach:num(r[COL.reach]),views6:num(r[COL.views6]),videoViews:num(r[COL.videoViews]),followers:num(r[COL.followers]),interactions:[28,29,31,32,33,34,35].reduce((s,i)=>s+num(r[i]),0),v100:num(r[COL.v100]),v50:num(r[COL.v50]),v75:num(r[COL.v75]),v25:num(r[COL.v25])})}}
+ const phaseColumn=data[header].findIndex(value=>['fase','fase de campana'].includes(norm(value)));
+ for(const r of data.slice(header+1)){if(!r||!dateOf(r[0])||!r[2])continue;const name=String(r[COL.name]),objective=String(r[COL.objective]||'Sin objetivo'),adId=String(r[COL.adId]||'').trim();
+  const phaseCell=String(r[phaseColumn]??'').trim();
+  const phase=/^[12]$/.test(phaseCell)?phaseCell:phaseOf(phaseCell)||phaseOf(name);
+  raw.push({date:dateOf(r[COL.date]),objective,name,phase,key:adId?`id:${adId}`:`name:${norm(objective)}:${norm(name)}`,category:categoryOf(name),spend:num(r[COL.spend]),impressions:num(r[COL.impressions]),clicks:num(r[COL.clicks]),conversions:num(r[COL.conversions]),reach:num(r[COL.reach]),views6:num(r[COL.views6]),videoViews:num(r[COL.videoViews]),followers:num(r[COL.followers]),interactions:[28,29,31,32,33,34,35].reduce((s,i)=>s+num(r[i]),0),v100:num(r[COL.v100]),v50:num(r[COL.v50]),v75:num(r[COL.v75]),v25:num(r[COL.v25])})}}
  if(!raw.length)throw Error('No encontré filas con encabezados Fecha y Nombre del anuncio.');
  const duplicates=raw.length-new Set(raw.map(x=>x.date+'|'+x.key)).size;
  if(duplicates)throw Error(`Se detectaron ${duplicates} filas duplicadas para el mismo anuncio y corte. Revisa el archivo antes de calcular.`);
  records=raw;const dates=raw.map(x=>x.date).sort();for(const id of ['from','to'])$(id).disabled=false;
  $('from').value=dates[0];$('to').value=dates.at(-1);$('from').min=$('to').min=dates[0];$('from').max=$('to').max=dates.at(-1);
- setupSelect('category',[...new Set(raw.map(x=>x.category))].sort());setupSelect('objective',[...new Set(raw.map(x=>x.objective))].sort());setupSelect('campaign',[...new Set(raw.map(x=>x.name))].sort());
+ updatePhaseFilters();
  $('status').textContent=`${file.name} · ${raw.length} registros acumulados · ${new Set(raw.map(x=>x.date)).size} cortes`;
  const unknown=raw.filter(x=>x.category==='Sin categoría identificada').length;
  $('messages').innerHTML=[unknown?`<span class="warning">${unknown} filas sin categoría reconocida.</span>`:'','Cada corte es acumulado: solo se usa el último registro por anuncio. Las diferencias entre cortes representan crecimiento, no sumas.','Alcance por anuncios no equivale a personas únicas.','La columna O se presenta como conversiones; confirmar que equivalen a leads completados.'].join(' · ');
  render();
  }catch(e){$('messages').textContent='No se pudo procesar el archivo: '+e.message;console.error(e)}}
+const phaseButtons=[...document.querySelectorAll('.phase-picker button')];
+for(const button of phaseButtons){
+ button.addEventListener('click',()=>{
+  activePhase=button.dataset.phase;
+  for(const item of phaseButtons) item.setAttribute('aria-pressed',String(item===button));
+  updatePhaseFilters();
+  render();
+ });
+}
 $('file').addEventListener('change',e=>loadFile(e.target.files[0]));for(const id of ['from','to','category','objective','campaign','currency'])$(id).addEventListener('change',render);render();
 </script></body></html>
