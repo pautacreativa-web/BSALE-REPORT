@@ -90,14 +90,25 @@
  <details class="more-filters"><summary>Alcance y actividad</summary><div class="kpis" id="activity"></div></details>
 </section>
 <section id="whatsappSection" hidden>
- <h2>WhatsApp · Desde el 23 de noviembre</h2>
+ <h2>Leads WhatsApp</h2>
  <div class="panel tablewrap" id="whatsappTable"></div>
 </section>
-<section id="phaseComparison" hidden>
- <h2>Fase 1 vs. Fase 2</h2>
- <div class="panel tablewrap" id="phaseComparisonTable"></div>
+
+<section id="websiteLeadSection" hidden>
+ <h2>Leads sitio web</h2>
+ <div class="panel tablewrap" id="websiteLeadTable"></div>
 </section>
-<section><div class="two"><div class="panel"><h2>Conversión · Evolución de inversión y leads</h2><div class="chartbox"><canvas id="trend"></canvas></div><p class="note">Eje izquierdo: inversión acumulada · Eje derecho: leads acumulados. Al pasar el cursor: CPL del corte. Las escalas son independientes.</p></div><div class="panel"><div class="row"><h2>Distribución de inversión</h2><span class="pill" id="investmentCurrency">MXN</span></div><div class="investment-layout"><div class="chartbox"><canvas id="distribution"></canvas></div><div class="investment-legend" id="investmentLegend"></div></div><div class="investment-total" id="investmentTotal"></div></div></div></section><section><h2>Desempeño por categoría</h2><div class="panel tablewrap" id="categoryRanking"></div></section><section><h2>Resultados por objetivo</h2><div class="panel"><div class="tablewrap" id="objectiveTable"></div></div></section><section><h2>Análisis por categoría</h2><div class="panel"><div class="tablewrap" id="categoryTable"></div><h3 style="margin-top:28px">Seguidores por categoría</h3><div class="tablewrap" id="followersCat"></div><h3 style="margin-top:24px">Seguidores nuevos · Total acumulado</h3><div class="follower-total" id="followerSummary"></div></div></section><section><h2>Visualizaciones de video</h2><div class="panel"><p class="muted">Reproducciones totales (AB) y visualizaciones de 6 segundos (AA). Acumulados al corte seleccionado.</p><h3>Visualizaciones por categoría</h3><div class="tablewrap" id="viewsCategory"></div></div></section><section><h2>Retención de video</h2><div class="panel"><p class="muted">Reproducciones que alcanzaron el 25 %, 50 % y 75 % del video (AO, AM y AN). Los porcentajes se calculan respecto a las visualizaciones totales de video (AB); no se suman porcentajes entre anuncios.</p><h3>Retención por categoría</h3><div class="tablewrap" id="retentionCategory"></div><h3 style="margin-top:28px">Retención que genera resultados</h3><p class="muted">Top de anuncios con al menos una conversión reportada, ordenados por tasa de retención al 75 %. Se muestran hasta 5 anuncios; los indicadores corresponden al último corte acumulado.</p><div class="retention-top"><div><h3>Top 5 · Retención al 75 % con resultados</h3><div class="retention-ranking" id="retentionRanking"></div></div><div><h3>Retención vs. leads</h3><div class="chartbox"><canvas id="retentionScatter"></canvas></div><p class="chart-note" id="scatterNote"></p></div></div><h3 style="margin-top:24px">Lectura estratégica</h3><div class="insight" id="retentionInsight"></div></div></section><section><h2>Comparativo de periodos</h2><div class="panel"><div class="row"><p class="muted" style="margin:0">Comparación de acumulados: primer corte seleccionado vs. último corte seleccionado. El incremento es la diferencia, no la suma.</p><span class="pill" id="comparisonLabel">—</span></div><div class="tablewrap" id="comparison" style="margin-top:16px"></div></div></section><section>
+<section>
+ <h2>Leads formulario TikTok</h2>
+ <div class="panel tablewrap" id="tiktokLeadTable"></div>
+</section>
+<section><div class="two"><div class="panel"><h2>Conversión · Evolución de inversión y leads</h2><div class="chartbox"><canvas id="trend"></canvas></div><p class="note">Eje izquierdo: inversión acumulada · Eje derecho: leads acumulados. Al pasar el cursor: CPL del corte. Las escalas son independientes.</p></div><div class="panel"><div class="row"><h2>Distribución de inversión</h2><span class="pill" id="investmentCurrency">MXN</span></div><div class="investment-layout"><div class="chartbox"><canvas id="distribution"></canvas></div><div class="investment-legend" id="investmentLegend"></div></div><div class="investment-total" id="investmentTotal"></div></div></div></section><section><h2>Desempeño por categoría</h2><div class="panel tablewrap" id="categoryRanking"></div></section><section><h2>Resultados por objetivo</h2><div class="panel"><div class="tablewrap" id="objectiveTable"></div></div></section><section><h2>Análisis por categoría</h2><div class="panel"><div class="tablewrap" id="categoryTable"></div><h3 style="margin-top:28px">Seguidores por categoría</h3><div class="tablewrap" id="followersCat"></div><h3 style="margin-top:24px">Seguidores nuevos · Total acumulado</h3><div class="follower-total" id="followerSummary"></div></div></section><section><h2>Visualizaciones de video</h2><div class="panel"><p class="muted">Reproducciones totales (AB) y visualizaciones de 6 segundos (AA). Acumulados al corte seleccionado.</p><h3>Visualizaciones por categoría</h3><div class="tablewrap" id="viewsCategory"></div></div></section><section><h2>Retención de video</h2><div class="panel"><p class="muted">Reproducciones que alcanzaron el 25 %, 50 % y 75 % del video (AO, AM y AN). Los porcentajes se calculan respecto a las visualizaciones totales de video (AB); no se suman porcentajes entre anuncios.</p><h3>Retención por categoría</h3><div class="tablewrap" id="retentionCategory"></div><h3 style="margin-top:28px">Retención que genera resultados</h3><p class="muted">Top de anuncios con al menos una conversión reportada, ordenados por tasa de retención al 75 %. Se muestran hasta 5 anuncios; los indicadores corresponden al último corte acumulado.</p><div class="retention-top"><div><h3>Top 5 · Retención al 75 % con resultados</h3><div class="retention-ranking" id="retentionRanking"></div></div><div><h3>Retención vs. leads</h3><div class="chartbox"><canvas id="retentionScatter"></canvas></div><p class="chart-note" id="scatterNote"></p></div></div><h3 style="margin-top:24px">Lectura estratégica</h3><div class="insight" id="retentionInsight"></div></div></section><section>
+ <h2>Fase 1 vs. Fase 2</h2>
+ <div class="panel">
+  <p class="note">Resultados acumulados al último corte disponible de cada fase. Los leads y su costo corresponden a las campañas de Conversión.</p>
+  <div class="tablewrap" id="phaseComparisonTable"></div>
+ </div>
+</section><section>
  <h2>Cierre de campaña</h2>
  <div class="panel">
   <div class="closing-grid" id="campaignClosing"></div>
@@ -160,6 +171,32 @@ function card(label,value,foot,color=''){return `<div class="kpi ${color}"><div 
 const isConversion=row=>norm(row.objective)==='conversion';
 const leadTotals=rows=>total(rows.filter(isConversion));
 const leadCost=t=>t.conversions>0?money(t.spend/t.conversions):'—';
+function campaignSnapshot(source){
+ const cut=source.reduce((latest,row)=>row.date>latest?row.date:latest,'');
+ return {cut,rows:cut?snapshot(source,cut):[]};
+}
+function renderPhaseComparison(){
+ const phases=['1','2'].map(phase=>{
+  const {cut,rows}=campaignSnapshot(records.filter(row=>row.phase===phase));
+  return {cut,metrics:total(rows),leads:leadTotals(rows)};
+ });
+ $('tiktokLeadTable').innerHTML=table(['Fase','Leads generados','Costo por lead'],
+  phases.map(({cut,leads},i)=>[`Fase ${i+1}`,cut?fmt(leads.conversions):'—',leadCost(leads)]));
+ const metrics=[
+  ['Gasto',p=>money(p.metrics.spend)],
+  ['Leads generados',p=>fmt(p.leads.conversions)],
+  ['Costo por lead',p=>leadCost(p.leads)],
+  ['Impresiones',p=>fmt(p.metrics.impressions)],
+  ['Clics al destino',p=>fmt(p.metrics.clicks)],
+  ['Seguidores',p=>fmt(p.metrics.followers)],
+  ['Interacciones',p=>fmt(p.metrics.interactions)],
+  ['Visualizaciones de 6 s',p=>fmt(p.metrics.views6)],
+  ['Alcance reportado (no único)',p=>fmt(p.metrics.reach)]
+ ];
+ const headers=phases.map(({cut},i)=>`Fase ${i+1}${cut?' · '+cut:''}`);
+ $('phaseComparisonTable').innerHTML=table(['Indicador',...headers],
+  metrics.map(([label,format])=>[label,...phases.map(phase=>phase.cut?format(phase):'—')]));
+}
 function renderClosing(){
  const groups=[
   ['Fase 1',records.filter(row=>row.phase==='1')],
@@ -167,8 +204,7 @@ function renderClosing(){
   ['Total general',records]
  ];
  $('campaignClosing').innerHTML=groups.map(([title,source])=>{
-  const cut=source.reduce((latest,row)=>row.date>latest?row.date:latest,'');
-  const rows=cut?snapshot(source,cut):[];
+  const {cut,rows}=campaignSnapshot(source);
   const spend=rows.length?money(total(rows).spend):'—';
   const leads=rows.length?fmt(leadTotals(rows).conversions):'—';
   const date=cut?new Intl.DateTimeFormat('es-MX',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'}).format(new Date(cut)):'Sin datos';
@@ -183,25 +219,28 @@ function render(){
  const all=scopeRows(),from=$('from').value,to=$('to').value;
  const availableDates=[...new Set(all.map(r=>r.date))].filter(d=>!to||d<=to).sort();
  const dates=availableDates.filter(d=>!from||d>=from);
- const end=availableDates.at(-1)||'',start=from||dates[0]||'';
+ const end=availableDates.at(-1)||'';
  const rows=end?snapshot(all,end):[],t=total(rows);
  renderClosing();
+ renderPhaseComparison();
  const hasRows=rows.length>0;
  const conversionRowsInScope=rows.filter(isConversion);
  const leads=total(conversionRowsInScope);
  const whatsappStart='2026-11-23';
  $('whatsappSection').hidden=activePhase==='1'||Boolean(to&&to<whatsappStart);
+ const whatsappRows=all.filter(row=>row.phase==='2'&&row.date>=whatsappStart&&(!to||row.date<=to));
+ const whatsappSnapshot=campaignSnapshot(whatsappRows);
+ const websiteRows=all.filter(row=>row.phase==='1'&&norm(row.objective)==='consideracion'&&(!to||row.date<=to));
+ const websiteSnapshot=campaignSnapshot(websiteRows);
+ $('websiteLeadSection').hidden=activePhase==='2';
+ $('websiteLeadTable').innerHTML=table(['Fase','Campaña','Clics al sitio web'],
+  [['Fase 1','Consideración',websiteSnapshot.rows.length?fmt(total(websiteSnapshot.rows).clicks):'—']])+
+  '<p class="note">Fuente: Clics (destino). El indicador mide clics al sitio web.</p>';
  $('whatsappTable').innerHTML=table(['Campaña','Clics hacia WhatsApp','Formularios completados'],
-  ['Consideración','Awareness'].map(name=>[name,'Pendiente de desglose desde el 23 de noviembre','Pendiente de dato del cliente']));
- const phases=['1','2'].map(phase=>{
-  const phaseRecords=all.filter(r=>r.phase===phase&&(!to||r.date<=to));
-  const cut=phaseRecords.map(r=>r.date).sort().at(-1);
-  const results=cut?snapshot(phaseRecords,cut).filter(isConversion):[];
-  const metrics=total(results);
-  return ['Fase '+phase,cut||'—',results.length?fmt(metrics.conversions):'—',leadCost(metrics)];
- });
- $('phaseComparison').hidden=Boolean(activePhase)||!records.length;
- $('phaseComparisonTable').innerHTML=table(['Fase','Corte','Leads generados','Costo por lead'],phases);
+  ['Consideración','Awareness'].map(name=>{
+   const campaign=whatsappSnapshot.rows.filter(row=>norm(row.objective)===norm(name));
+   return [name,campaign.length?fmt(total(campaign).clicks):'—','Pendiente de dato del cliente'];
+  }))+`<p class="note">Fuente: Clics (destino) de Fase 2${whatsappSnapshot.cut?' · Acumulado al '+whatsappSnapshot.cut:''}.</p>`;
 
  const count=key=>hasRows?fmt(t[key]):'—';
  const ratio=(denominator,multiplier=1)=>t[denominator]>0?money(t.spend*multiplier/t[denominator]):'—';
@@ -248,10 +287,7 @@ function render(){
  $('followersCat').innerHTML=table(['Categoría','Seguidores','Participación'],cat.map(x=>[escapeHTML(x.name),fmt(x.followers),pct(safeDiv(x.followers,t.followers))]));
  $('categoryTable').innerHTML=table(['Categoría','Inversión','Impresiones','Clics','Interacciones','Seguidores','Conversiones','CPC','CPM','Costo/conv.'],cat.map(x=>[escapeHTML(x.name),money(x.spend),fmt(x.impressions),fmt(x.clicks),fmt(x.interactions),fmt(x.followers),fmt(x.conversions),x.clicks?money(x.spend/x.clicks):'—',x.impressions?money(x.spend*1000/x.impressions):'—',x.conversions?money(x.spend/x.conversions):'—']));
  $('objectiveTable').innerHTML=table(['Objetivo','Inversión','Impresiones','Clics','Vistas 6 s','Conversiones','Seguidores','CTR'],group(rows,'objective').sort((a,b)=>b.spend-a.spend).map(x=>[escapeHTML(x.name),money(x.spend),fmt(x.impressions),fmt(x.clicks),fmt(x.views6),fmt(x.conversions),fmt(x.followers),pct(safeDiv(x.clicks,x.impressions))]));
- const base=start?total(snapshot(all,start)):total([]),last=total(rows);
- $('comparisonLabel').textContent=dates.length>1?`${start} → ${end}`:'Requiere al menos 2 cortes';
- const items=[['Inversión','spend',true],['Impresiones','impressions',false],['Clics','clicks',false],['Conversiones','conversions',false],['Seguidores','followers',false],['Interacciones','interactions',false],['Visualizaciones 6 s','views6',false],['Alcance reportado (no único)','reach',false]];
- $('comparison').innerHTML=dates.length>1?table(['Indicador','Acumulado inicial','Acumulado final','Incremento entre cortes'],items.map(([label,key,isMoney])=>[label,isMoney?money(base[key]):fmt(base[key]),isMoney?money(last[key]):fmt(last[key]),isMoney?money(last[key]-base[key]):fmt(last[key]-base[key])])):'<div class="empty">Selecciona un rango que incluya al menos dos fechas de corte.</div>';
+
  const campaignVideo=group(rows,'name').sort((a,b)=>b.videoViews-a.videoViews);
  const viewRows=items=>items.map(x=>[escapeHTML(x.name),fmt(x.videoViews),pct(safeDiv(x.videoViews,t.videoViews))]);
  $('viewsCategory').innerHTML=table(['Categoría','Visualizaciones totales','Participación'],viewRows(cat));
